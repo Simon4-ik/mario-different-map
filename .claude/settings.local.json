@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(go run *)",
+      "Bash(node *)",
+      "Bash(python3 -m http.server 8765)",
+      "Bash(curl -s -o /dev/null -w '%{http_code} %{size_download}' http://localhost:8765/__TRACKED_VAR__)",
+      "Bash(py --version)",
+      "Bash(python -m http.server 8765)",
+      "Bash(curl -s \"http://localhost:8765/index.html\")",
+      "Bash(curl -s \"http://localhost:8765/game.js\")",
+      "Bash(kill %1)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" \"http://localhost:8765/index.html\")"
+    ]
+  }
+}

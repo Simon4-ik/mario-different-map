@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Mario Style Game</title>
+    <link rel="stylesheet" href="styles.css">
+    <audio id="level1-music" src="sprites/sounds/1_level_theme.mp3" loop></audio>
+    <audio id="level2-music" src="sprites/sounds/2_level.mp3" loop></audio>
+    <audio id="level3-music" src="sprites/sounds/3_level.mp3" loop></audio>
+    <audio id="jump-sound" src="sprites/sounds/jump.ogg"></audio>
+    <audio id="kick-sound" src="sprites/sounds/kick.ogg"></audio>
+    <audio id="brick-sound" src="sprites/sounds/brick.ogg"></audio>
+    <audio id="coin-sound" src="sprites/sounds/coin.ogg"></audio>
+    <audio id="powerup-sound" src="sprites/sounds/power-up.ogg"></audio>
+    <audio id="die-sound" src="sprites/sounds/die.ogg"></audio>
+    <audio id="win-sound" src="sprites/sounds/win.ogg"></audio>
+</head>
+<body>
+    <div id="start-screen">
+    <div class="start-content">
+        <h1>SUPER MARIO</h1>
+        <p>Use ARROW KEYS to move</p>
+        <p>SPACEBAR to jump</p>
+        <p>Collect coins and reach the goal!</p>
+        <div class="level-info">
+            <h3>🎮 Three Unique Levels:</h3>
+            <p><strong>Level 1:</strong> 🌟 Easy - Overworld Theme</p>
+            <p><strong>Level 2:</strong> ⚡ Medium - Underground Theme</p>
+            <p><strong>Level 3:</strong> 💀 Hard - Water Theme</p>
+        </div>
+        <button id="start-btn">START GAME</button>
+    </div>
+</div>
+    <div id="game-container">
+        <!-- Score Board -->
+        <!-- Game World -->
+        <div id="game-world">
+            <div id="score-board">
+            <div class="score-item">
+                <span class="label">Time:</span>
+                <span id="timer">00:00</span>
+            </div>
+            <div class="score-item">
+                <span class="label">Score:</span>
+                <span id="score">0</span>
+            </div>
+            <div class="score-item">
+                <span class="label">Lives:</span>
+                <span id="lives">3</span>
+            </div>
+            <div class="score-item">
+                <span class="label">Level:</span>
+                <span id="level">1</span>
+            </div>
+        </div>
+            <!-- Player -->
+            <div id="player"></div>
+            
+            <!-- Platforms and obstacles will be generated here -->
+            <div id="platforms"></div>
+            
+            <!-- Enemies -->
+            <div id="enemies"></div>
+            
+            <!-- Collectibles -->
+            <div id="collectibles"></div>
+            
+            <!-- Background elements -->
+            <div id="background"></div>
+        </div>
+
+        <!-- Pause Menu -->
+        <div id="pause-menu" class="hidden">
+            <div class="pause-content">
+                <h2>Game Paused</h2>
+                <button id="continue-btn">Continue</button>
+                <button id="restart-btn">Restart</button>
+            </div>
+        </div>
+
+        <!-- Game Over Screen -->
+        <div id="game-over" class="hidden">
+            <div class="game-over-content">
+                <h2>Game Over</h2>
+                <p>Final Score: <span id="final-score">0</span></p>
+                <p>Time Survived: <span id="final-time">00:00</span></p>
+                <!-- Name Input Form -->
+                <div id="name-input-section" class="name-input-section">
+                    <label for="player-name">Enter your name:</label>
+                    <input type="text" id="player-name" maxlength="20" placeholder="Your name">
+                    <button id="submit-score-btn">Submit Score</button>
+                </div>
+                <!-- Scoreboard Display -->
+                <div id="scoreboard-section" class="scoreboard-section hidden">
+                    <div id="scoreboard-message" class="scoreboard-message"></div>
+                    <div id="scoreboard-table" class="scoreboard-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Rank</th>
+                                    <th>Name</th>
+                                    <th>Score</th>
+                                    <th>Time</th>
+                                </tr>
+                            </thead>
+                            <tbody id="scoreboard-body">
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="scoreboard-pagination">
+                        <button id="prev-page-btn" class="pagination-btn">←</button>
+                        <span id="page-info">Page 1/1</span>
+                        <button id="next-page-btn" class="pagination-btn">→</button>
+                    </div>
+                    <button id="play-again-btn">Play Again</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Level Complete Screen -->
+        <div id="level-complete" class="hidden">
+            <div class="level-complete-content">
+                <h2>🎯 Level Complete! 🎯</h2>
+                <p>Level <span id="completed-level">1</span> Finished!</p>
+                <p>Score: <span id="level-score">0</span></p>
+                <p>Time: <span id="level-time">00:00</span></p>
+                <button id="next-level-btn">Next Level</button>
+            </div>
+        </div>
+
+        <!-- Game Win Screen -->
+        <div id="game-win" class="hidden">
+            <div class="game-win-content">
+                <h2>🎉 You Win! 🎉</h2>
+                <p>Final Score: <span id="final-score-win">0</span></p>
+                <p>Time: <span id="final-time-win">00:00</span></p>
+                <p>Levels Completed: <span id="levels-completed">3</span></p>
+                <!-- Name Input Form -->
+                <div id="name-input-section-win" class="name-input-section">
+                    <label for="player-name-win">Enter your name:</label>
+                    <input type="text" id="player-name-win" maxlength="20" placeholder="Your name">
+                    <button id="submit-score-win-btn">Submit Score</button>
+                </div>
+                <!-- Scoreboard Display -->
+                <div id="scoreboard-section-win" class="scoreboard-section hidden">
+                    <div id="scoreboard-message-win" class="scoreboard-message"></div>
+                    <div id="scoreboard-table-win" class="scoreboard-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Rank</th>
+                                    <th>Name</th>
+                                    <th>Score</th>
+                                    <th>Time</th>
+                                </tr>
+                            </thead>
+                            <tbody id="scoreboard-body-win">
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="scoreboard-pagination">
+                        <button id="prev-page-btn-win" class="pagination-btn">←</button>
+                        <span id="page-info-win">Page 1/1</span>
+                        <button id="next-page-btn-win" class="pagination-btn">→</button>
+                    </div>
+                    <button id="play-again-win-btn">Play Again</button>
+                </div>
+            </div>
+        </div>
+
+     
+    </div>
+
+    <script type="module" src="game.js"></script>
+</body>
+</html> 

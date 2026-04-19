@@ -1,0 +1,42 @@
+{
+  "name": "super-mario-style-game",
+  "version": "1.0.0",
+  "description": "A high-performance 60 FPS Super Mario-style platformer built with vanilla JavaScript",
+  "type": "module",
+  "main": "index.html",
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "serve": "python3 -m http.server 8000",
+    "dev": "python3 -m http.server 8000"
+  },
+  "keywords": [
+    "game",
+    "javascript",
+    "platformer",
+    "mario",
+    "60fps",
+    "performance",
+    "dom",
+    "html5",
+    "css3",
+    "gaming"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/super-mario-style-game.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/super-mario-style-game/issues"
+  },
+  "homepage": "https://github.com/yourusername/super-mario-style-game#readme",
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead"
+  ]
+} 
